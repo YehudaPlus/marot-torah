@@ -1204,6 +1204,8 @@ body.focus-mode #tabbar, body.focus-mode #net-ask, body.focus-mode #expiry-warn,
 body.focus-mode header.topbar #newtab-btn, body.focus-mode header.topbar #search-btn, body.focus-mode header.topbar #help-btn { display: none !important; }
 body.focus-mode.has-tabs main { top: var(--top-h); }
 body.reading.rd-loading main > #card { visibility: hidden; }
+/* במצב לימוד הכרטיס מקומו בתוך הטקסט — לא מוצג צף על הבמה עד שהוצב שם (בעל התוסף: "קפיצת תיבת ההמחשה" בפתיחה); rd-free — כשאין לו מקום בטקסט */
+body.reading:not(.rd-free) main > #card { visibility: hidden; }
 #card mark.cq { background: var(--x-rgba-255-214-0-45); color: inherit; border-radius: var(--radius-sm); padding: 0; }
 /* ===== הגדלה ידנית של חלון הפרטים (במצב המחשות) ===== */
 #card-size { position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: var(--muted); cursor: nesw-resize; touch-action: none; border-radius: var(--radius-sm); opacity: .7; }
