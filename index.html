@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מראות תורה</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar" class="topbar">
+  <button id="burger" aria-label="חלונית הניווט" title="חלונית הניווט"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M14.5 4.5v15"/></svg></button>
+  <button id="newtab-btn" type="button" title="כרטיסייה חדשה" aria-label="כרטיסייה חדשה">+</button>
+  <button id="search-btn" type="button" title="חיפוש בכל ההמחשות (Ctrl+F)" aria-label="חיפוש בכל ההמחשות"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l4.5 4.5"/></svg></button>
+  <div class="name">מראות תורה <small>· מסכת כלים</small></div>
+  <div id="where"></div>
+  <!-- ניווט בין משניות / עמודים — בסרגל העליון, באמצע (בקשת המשתמש: ברור, נוח, ולא תופס מקום בבמה) -->
+  <nav id="nav" hidden aria-label="ניווט">
+    <!-- כמו בסרגל של אוצריא, בשלוש רמות: ‹ › ההמחשה, « » המשנה (בבבלי — העמוד), ⇤ ⇥ הפרק -->
+    <button id="nav-cprev" class="nav-big nav-ch" aria-label="הפרק הקודם"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l7 7-7 7M18 5v14"/></svg></button>
+    <button id="nav-pprev" class="nav-big" aria-label="המשנה הקודמת"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l7 7-7 7M12 5l7 7-7 7"/></svg></button>
+    <button id="nav-prev" aria-label="ההמחשה הקודמת"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span id="nav-title" aria-live="polite"></span>
+    <button id="nav-next" aria-label="ההמחשה הבאה"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="nav-nnext" class="nav-big" aria-label="המשנה הבאה"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5l-7 7 7 7M12 5l-7 7 7 7"/></svg></button>
+    <button id="nav-cnext" class="nav-big nav-ch" aria-label="הפרק הבא"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 5l-7 7 7 7M6 5v14"/></svg></button>
+  </nav>
+  <div id="mode" class="seg" role="group" aria-label="מצב תצוגה" title="המחשות — מעבר בין ההמחשות אחת אחרי השנייה · לימוד — לשון הפרק, והקטעים שיש להם המחשה מסומנים כקישורים">
+    <button data-v="view" class="on">המחשות</button><button data-v="read">לימוד</button>
+  </div>
+  <!-- פתיחה באוצריא — סמל קטן כמו ב"אליבא דהלכתא": במשנה — המשנה, בבבלי — העמוד -->
+  <button id="open-text" type="button" title="פתיחת המשנה באוצריא" aria-label="פתיחת המשנה באוצריא"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-8 8"/><path d="M17 14v4a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 5 18V8.5A1.5 1.5 0 0 1 6.5 7H10"/></svg></button>
+  <!-- הגדרות — כמו ב"אליבא דהלכתא": גלגל שיניים ושם -->
+  <button id="settings-btn" type="button" title="הגדרות התצוגה" aria-label="הגדרות"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M18.9 10.6 L20.9 10.9 L20.9 13.1 L18.9 13.4 L17.8 15.9 L19.1 17.6 L17.6 19.1 L15.9 17.8 L13.4 18.9 L13.1 20.9 L10.9 20.9 L10.6 18.9 L8.1 17.8 L6.4 19.1 L4.9 17.6 L6.2 15.9 L5.1 13.4 L3.1 13.1 L3.1 10.9 L5.1 10.6 L6.2 8.1 L4.9 6.4 L6.4 4.9 L8.1 6.2 L10.6 5.1 L10.9 3.1 L13.1 3.1 L13.4 5.1 L15.9 6.2 L17.6 4.9 L19.1 6.4 L17.8 8.1Z"/><circle cx="12" cy="12" r="3"/></svg><span class="sb-t">הגדרות</span></button>
+  <button id="help-btn" title="איך עוזרים לשפר את ההמחשות — מדריך קצר">איך עוזרים?</button>
+  <!-- מדריך ואודות — כפתור אחד, ורשימה קטנה (כמו התפריטים של אוצריא) -->
+  <div id="info-wrap">
+    <button id="info-btn" type="button" aria-haspopup="menu" aria-expanded="false" title="מדריך קצר, ואודות התוסף"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4.6 9.2 4.8 12 6.5c2.8-1.7 5.5-1.9 8-1V18c-2.5-.9-5.2-.7-8 1-2.8-1.7-5.5-1.9-8-1z"/><path d="M12 6.5V19"/></svg><span class="ib-t">מדריך ואודות</span><span class="ib-c" aria-hidden="true">▾</span></button>
+    <div id="info-menu" role="menu" hidden>
+      <button type="button" role="menuitem" data-a="guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4.6 9.2 4.8 12 6.5c2.8-1.7 5.5-1.9 8-1V18c-2.5-.9-5.2-.7-8 1-2.8-1.7-5.5-1.9-8-1z"/><path d="M12 6.5V19"/></svg><span><b>מדריך קצר</b><small>איך משתמשים בתוסף</small></span></button>
+      <button type="button" role="menuitem" data-a="help"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg><span><b>איך עוזרים לשפר?</b><small>אישור, דיווח ובקשת המחשה</small></span></button>
+      <button type="button" role="menuitem" data-a="about"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg><span><b>אודות ורישיון</b><small>על התוסף, הפרטיות והרשת</small></span></button>
+      <button type="button" role="menuitem" data-a="whatsnew"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.3 5.2 5.7.6-4.3 3.8 1.3 5.6L12 15.3 7 18.2l1.3-5.6L4 8.8l5.7-.6z"/></svg><span><b>מה חדש</b><small>מה תוקן ושופר בגרסה זו</small></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- הבמה: ההמחשה ושכבותיה. במצב לימוד — חלונית משלה לצד חלונית הלימוד (כמו הגמרא וההלכה ב"אליבא דהלכתא"), לא מתחתיה -->
+  <div id="stage">
+  <!-- כרטיסייה חדשה (כמו ב"אליבא"): ריקה, והניווט פתוח על בחירת המסכת -->
+  <div id="blank-tab" hidden><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4.6 9.2 4.8 12 6.5c2.8-1.7 5.5-1.9 8-1V18c-2.5-.9-5.2-.7-8 1-2.8-1.7-5.5-1.9-8-1z"/><path d="M12 6.5V19"/></svg><b>כרטיסייה חדשה</b><span>בחרו מסכת, פרק ומשנה בחלונית הניווט — או חפשו המחשה (🔍)</span></div>
+  <canvas id="c" role="img" aria-label="המחשה תלת-ממדית"></canvas>
+  <div id="busy" role="status" aria-live="polite">טוען…</div>
+  <!-- במבט על כל המשנה — חזרה להמחשה הבודדת (דיווח R-0094: הכפתור שבחלונית לא נראה) -->
+  <button id="ov-back" type="button" hidden>חזרה להמחשה</button>
+
+  <!-- תרשים משפחה פשוט (יבמות) — מעל הבמה; המתג בין תרשים לתלת-ממד -->
+  <div id="diagram" hidden><div class="dg-box"><div class="dg-title"></div><div class="dg-svg"></div>
+    <div class="dg-legend"><span><i style="background:#c0504d"></i>אסורה</span><span><i style="background:#3f9a6c"></i>מותרת / מתייבמת</span><span><i style="background:#e0901a"></i>פטורה</span><span><i style="background:#8a5cc0"></i>חולצת</span><span><i class="dead"></i>מת</span><span><b class="dbl"></b>נישואין</span></div></div></div>
+  <div id="famtoggle" class="seg" hidden role="group" aria-label="סוג התרשים"><button data-v="2d">תרשים</button><button data-v="3d">תלת-ממד</button></div>
+
+  <!-- שליטה במצלמה -->
+  <div id="cam" title="המחשה אחת בתצוגה — רק הכלי זז: לחיצה וגרירה — סיבוב הכלי (ימינה/שמאלה) והטיה (למעלה/למטה, לראות מתחת) · צביטה או גלגלת — קירוב · שתי אצבעות למעלה/למטה, או Shift + גרירה — הזזה · מקלדת: A/D סיבוב, W/S הטיה, R חזרה · ↺ איפוס תצוגה — הכלי והמבט למצב ההתחלתי">
+    <span id="cam-grip" class="grip" title="גרירה — הזזת לוח הכפתורים">⠿</span>
+    <button id="cam-up" aria-label="הטה למעלה">▲</button>
+    <div class="cam-row">
+      <button id="cam-right" aria-label="סובב ימינה">⟳</button>
+      <button id="cam-home" aria-label="איפוס תצוגה" title="איפוס תצוגה">⌂</button>
+      <button id="cam-left" aria-label="סובב שמאלה">⟲</button>
+    </div>
+    <button id="cam-down" aria-label="הטה למטה">▼</button>
+    <div class="cam-row">
+      <button id="cam-in" aria-label="קרב">＋</button>
+      <button id="cam-out" aria-label="הרחק">－</button>
+    </div>
+    <div class="cam-row cam-pan" title="הזזת הכלי במסך (גם: לחצן ימני וגרירה, או Shift + גרירה)">
+      <button id="cam-pr" aria-label="הזז ימינה">→</button>
+      <button id="cam-pu" aria-label="הזז למעלה">↑</button>
+      <button id="cam-pd" aria-label="הזז למטה">↓</button>
+      <button id="cam-pl" aria-label="הזז שמאלה">←</button>
+    </div>
+    <button id="cam-reset" title="מחזיר את הכלי למצבו הראשון ואת המבט לברירת המחדל">↺ איפוס תצוגה</button>
+    <button id="cam-anim" hidden aria-pressed="false" title="הנפשה — סדר הדברים שלב אחר שלב (מופיע רק בהמחשה שיש בה הנפשה; וגם בהגדרות ← הנפשה)">▶ הנפשה</button>
+  </div>
+
+  </div>
+
+  <!-- מצב לימוד: לשון הפרק, והקטעים שיש להם המחשה — קישורים -->
+  <aside id="reader" hidden>
+    <div class="rd-head"><h2></h2></div>
+    <div class="rd-body"></div>
+    <div class="rd-foot"></div>
+  </aside>
+
+  <!-- ניווט בין משניות -->
+
+  <aside id="panel">
+    <!-- לשוניות כמו בחלונית הניווט של "אליבא דהלכתא": ניווט, ותצוגה ועזרה; והצמדה -->
+    <div class="ptabs" role="tablist"><button type="button" class="ptab on" role="tab" data-tab="nav" aria-selected="true">ניווט</button><button type="button" class="ptab" role="tab" data-tab="find" aria-selected="false">חיפוש</button><button type="button" class="ptab" role="tab" data-tab="set" aria-selected="false">מקרא ועזרה</button><button id="nav-pin" type="button" aria-pressed="false" title="הצמדת החלונית — נשארת פתוחה כעמודה לצד ההמחשה וחלונית הלימוד (בלי הצמדה היא צפה ונסגרת אחרי בחירה)" aria-label="הצמדת התפריט"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16 3a1 1 0 0 1 .7 1.7L15 6.4v4.2l2.7 2.7a1 1 0 0 1-.7 1.7h-4v5.5a1 1 0 0 1-2 0V15H7a1 1 0 0 1-.7-1.7L9 10.6V6.4L7.3 4.7A1 1 0 0 1 8 3h8z"/></svg></button></div>
+    <div class="ptab-body" data-tab="nav">
+    <div id="sect" class="flt sect" role="group" aria-label="ניווט לפי"><button type="button" data-s="mishna">משנה</button><button type="button" data-s="bavli" title="ניווט לפי פרק ודף בתלמוד הבבלי — ההמחשות שבכל עמוד: מן הגמרא, המשנה שבדף, ומקרים מן המשנה שהגמרא דנה בהם">תלמוד בבלי</button></div>
+    <div class="sec sec-row">סדר, מסכת ופרק<label class="chflt" title="הסתרת המסכתות והפרקים שעדיין אין בהם המחשות"><input type="checkbox" id="ch-only"> רק עם המחשות</label></div>
+    <button id="tractate-btn" aria-expanded="false"></button>
+    <div id="shas" hidden></div>
+    <div id="chapters" hidden></div>
+    <div class="sec" id="ch-title"></div>
+    <div id="mishnayot"></div>
+    <div id="items-filter" class="flt" role="group" aria-label="סינון ההמחשות" title="סינון — גם "הבאה" ו"תקינה ← הבאה" מדלגים על מה שמסונן">
+      <button data-f="all">הכל</button><button data-f="unapproved" title="מסתיר המחשות שסימנת ✓ תקינה">לא אושרו</button><button data-f="unchecked" title="מסתיר המחשות שכבר נבדקו: שאומתו, שדווח עליהן (בידי כל משתמש), ושאישרת או דיווחת עליהן">לא נבדקו</button>
+    </div>
+    <div id="items"></div>
+    <div id="items-hidden" class="muted"></div>
+    <button id="overview" type="button" title="כל ההמחשות של המשנה יחד על הבמה; לחיצה נוספת — חזרה להמחשה">מבט מלא על המשנה</button>
+    </div>
+    <div class="ptab-body" data-tab="find" hidden></div>
+    <div class="ptab-body" data-tab="set" hidden>
+    <!-- בקרי ההגדרות (הבקרים מחוברים ב-panel.js) — עוברים לחלון ההגדרות (settings.js) -->
+    <div id="settings-src" hidden>
+      <label id="follow-wrap"><input type="checkbox" id="follow" checked></label>
+      <input type="checkbox" id="rotate"><input type="checkbox" id="anim"><input type="checkbox" id="gestdbg"><input type="checkbox" id="fulllabels">
+      <select id="scene-bg">
+        <option value="theme">כמו אוצריא (ברירת מחדל)</option>
+        <option value="#0d1118">כהה</option>
+        <option value="#f6f0e4">בהיר — קרם</option>
+        <option value="#ffffff">לבן</option>
+        <option value="#cfe0ec">תכלת</option>
+        <option value="#4a4f57">אפור</option>
+      </select>
+    </div>
+    <div class="sec">ההמחשה</div>
+    <div class="row">
+      <button id="settings-open2" type="button">הגדרות…</button>
+    </div>
+    <div class="sec">מקרא</div>
+    <div class="legend">
+      <span><i class="dot st-tamei"></i>מקבל טומאה</span>
+      <span><i class="dot st-tahor"></i>טהור</span>
+      <span><i class="dot st-mach"></i>מחלוקת</span>
+      <span><i class="dot st-avir"></i>אויר הכלי</span>
+    </div>
+    <div class="sec">עזרה לשיפור ההמחשות</div>
+    <div class="row">
+      <button id="help-open" class="help-open">איך עוזרים לשפר?</button>
+      <button id="about-open2" type="button" title="אודות התוסף ורישיון השימוש">אודות ורישיון</button>
+      <button id="report-general">דיווח על טעות / תקלה</button>
+      <button id="report-manage" title="צפייה, עריכה ומחיקה של הדיווחים לפני שליחתם">הדיווחים שלי</button>
+      <button id="report-export">ייצוא דיווחים (<span id="report-count">0</span>)</button>
+    </div>
+    <div class="ver">גרסה <span id="app-version"></span> · <b class="beta-tag">בטא</b></div>
+    <div class="beta-note"><b>גרסת בטא — ייתכנו טעויות.</b> ההמחשות נבנו בהשתתפות מודל בינה מלאכותית (AI), ונבדקות מול לשון המשנה ומפרשיה; עדיין יש בהן טעויות ואי־דיוקים. נשמח לדיווח על כל טעות ("דיווח על טעות" למעלה).</div>
+    <div class="credit">על פי לשון המשנה ומפרשיה (ר"ע מברטנורא, רמב"ם, תפארת ישראל ועוד) וממצאים מימי חכמי המשנה. הסימונים לפי לשון המשנה בלבד — לעיון ולהבנה, לא להלכה למעשה.</div>
+    </div>
+  </aside>
+
+  <section id="card">
+    <div id="card-grip" class="grip" title="גרירה — הזזת החלון">⠿</div>
+    <button id="card-close" aria-label="מזעור" title="מזעור לסמל">—</button>
+    <div id="card-body"></div>
+  </section>
+  <button id="card-icon" hidden title="פתיחת חלון הפרטים (אפשר לגרור)" aria-label="פתיחת חלון הפרטים">ℹ</button>
+
+  <div id="flash"></div>
+  <div id="loading" role="status" aria-label="טוען את ההמחשות">
+    <div class="loader-write">
+      <svg class="ld-ring" viewBox="0 0 200 200" aria-hidden="true">
+        <path id="ld-path" d="M100,178 A78,78 0 1,1 100.01,178" fill="none"/>
+        <text class="ld-text" direction="rtl" font-size="23"><textPath id="ld-tp" href="#ld-path" startOffset="50%" text-anchor="middle" textLength="462" lengthAdjust="spacing">לשם יחוד קוב״ה ושכינתיה בדחילו ורחימו ורחימו ודחילו</textPath></text>
+        <g class="ld-mark" transform="translate(64 62) scale(3)" fill="currentColor"><path d="M3.89 2.843 C4.078 2.684 4.176 2.662 4.756 2.662 C8.024 2.671 10.403 3.52 11.699 5.155 L11.866 5.367 Q11.922 5.437 11.979 5.438 Q12.036 5.439 12.093 5.37 L12.317 5.102 C12.866 4.454 13.416 4.034 14.222 3.642 C15.449 3.04 16.647 2.775 18.521 2.693 C19.696 2.632 19.907 2.662 20.133 2.904 C20.261 3.04 20.283 3.168 20.283 3.657 L20.283 4.009 Q20.283 4.244 20.518 4.244 L20.894 4.244 C21.466 4.244 21.511 4.261 21.721 4.462 C21.925 4.666 21.94 4.726 21.94 5.246 L21.94 5.585 Q21.94 5.811 22.166 5.823 L22.505 5.84 C23.002 5.862 23.092 5.893 23.273 6.074 L23.4 6.196 Q23.484 6.277 23.484 6.394 L23.499 13.19 C23.506 17.543 23.485 20.185 23.432 20.336 C23.404 20.426 23.39 20.5 23.353 20.559 C23.195 20.811 22.633 20.811 18.928 20.811 L18.28 20.811 C14.32 20.811 13.514 20.826 13.484 20.917 C13.461 20.97 13.295 21.09 13.115 21.178 C12.836 21.307 12.648 21.338 11.992 21.338 C11.179 21.338 10.735 21.218 10.501 20.939 C10.411 20.819 9.982 20.811 5.682 20.811 L5.039 20.811 C1.366 20.811 0.804 20.811 0.648 20.56 C0.611 20.501 0.597 20.427 0.57 20.336 C0.516 20.185 0.494 17.55 0.501 13.206 L0.503 12.251 C0.513 6.734 0.514 6.118 0.78 5.966 C0.83 5.937 0.89 5.925 0.961 5.9 C1.081 5.862 1.36 5.825 1.57 5.825 L1.81 5.825 Q1.97 5.825 1.978 5.665 L2 5.223 C2.037 4.395 2.144 4.289 2.994 4.259 L3.385 4.241 Q3.626 4.23 3.638 3.989 L3.656 3.627 C3.679 3.078 3.702 3.009 3.89 2.843 Z M19.455 9.726 C19.456 6.301 19.432 3.498 19.403 3.506 C19.019 3.526 18.635 3.549 18.251 3.574 C17.031 3.635 16.247 3.778 15.366 4.1 C14.218 4.516 13.411 5.101 12.822 5.955 L12 5.48 L11.156 5.967 C11.002 5.761 10.797 5.521 10.607 5.336 C9.704 4.426 8.28 3.814 6.684 3.65 C5.705 3.551 4.545 3.498 4.538 3.56 Q4.526 9.704 4.538 15.848 C4.545 15.947 4.696 15.977 5.433 16.015 C7.934 16.158 10.034 16.963 11.179 18.228 C11.281 18.344 11.393 18.452 11.511 18.552 C11.528 18.562 11.543 18.102 11.554 17.263 L12 17.52 L12.374 17.304 L12.37 18.297 Q12.37 18.473 12.433 18.501 Q12.497 18.529 12.625 18.408 L13.009 18.047 C14.305 16.821 16.127 16.158 18.604 16.015 L19.115 15.988 Q19.455 15.97 19.455 15.629 Z M21.113 17.926 L21.113 5.481 Q21.113 5.149 20.781 5.149 L20.616 5.149 Q20.284 5.149 20.284 5.481 L20.284 16.333 Q20.284 16.437 20.215 16.515 L20.111 16.631 C19.954 16.821 19.908 16.836 18.967 16.864 C16.888 16.941 15.323 17.37 14.11 18.197 C13.741 18.453 12.83 19.35 12.83 19.464 C12.83 19.501 12.988 19.402 13.191 19.251 C13.899 18.71 14.998 18.311 16.369 18.1 C17.115 17.986 19.448 18.001 20.382 18.123 L20.821 18.182 Q20.967 18.201 21.04 18.137 Q21.113 18.073 21.113 17.926 Z M3.642 10.72 L3.642 5.465 Q3.642 5.149 3.326 5.149 L3.168 5.149 Q3.01 5.149 2.931 5.228 Q2.852 5.307 2.852 5.465 L2.861 11.685 C2.867 15.435 2.897 18.206 2.935 18.197 C3.974 18.001 6.693 17.972 7.807 18.137 C9.042 18.327 10.157 18.756 10.894 19.319 C11.309 19.645 11.233 19.507 10.706 18.951 C9.411 17.602 7.671 16.956 5.074 16.858 C4.569 16.842 4.087 16.805 4.011 16.784 C3.642 16.662 3.642 16.691 3.642 10.72 Z M22.619 19.056 L22.619 6.999 Q22.619 6.728 22.348 6.728 L22.212 6.728 Q21.941 6.728 21.941 6.999 L21.941 18.663 Q21.941 18.756 21.872 18.819 L21.768 18.913 C21.558 19.109 21.399 19.117 20.172 18.966 C19.087 18.837 17.491 18.823 16.558 18.935 C15.51 19.063 14.396 19.424 13.808 19.825 C13.734 19.877 15.089 19.906 18.161 19.906 L21.769 19.906 Q22.619 19.906 22.619 19.056 Z M1.986 12.656 L1.985 6.969 Q1.985 6.728 1.744 6.728 L1.623 6.728 Q1.382 6.728 1.382 6.969 L1.382 19.056 Q1.382 19.906 2.232 19.906 L5.811 19.906 C10.224 19.906 10.231 19.906 10.043 19.757 C9.757 19.53 8.801 19.184 8.086 19.041 C7.054 18.837 5.277 18.808 3.741 18.966 C2.815 19.063 2.385 19.087 2.295 19.026 C1.986 18.837 1.986 18.83 1.986 12.656 Z"/><path d="M12 6.28 L16.52 8.89 L16.52 14.11 L12 16.72 L7.48 14.11 L7.48 8.89 Z M8.38 9.93 L8.38 13.59 L11.55 15.42 L11.55 11.76 L8.38 9.93 Z M12.45 11.76 L12.45 15.42 L15.62 13.59 L15.62 9.93 L12.45 11.76 Z M15.17 9.15 L12 7.32 L8.83 9.15 L12 10.98 L15.17 9.15 Z"/></g>
+      </svg>
+      <p class="ld-note">טוען את ההמחשות…</p>
+    </div>
+  </div>
+  <script>
+    // מחוון הפתיחה (כבתוסף "אליבא דהלכתא"): המשפט כתוב במלואו במעגל סביב סמל התוסף, והדגשה עדינה עוברת על האותיות הלוך ושוב
+    (function () {
+      var tp = document.getElementById('ld-tp'); if (!tp) return;
+      var chars = Array.from(tp.textContent); tp.textContent = '';
+      var NS = 'http://www.w3.org/2000/svg';
+      var spans = chars.map(function (c) { var t = document.createElementNS(NS, 'tspan'); t.textContent = c; tp.appendChild(t); return t; });
+      var pos = 0, dir = 1, WIN = 7, box = document.getElementById('loading');
+      var timer = setInterval(function () {
+        if (!box || box.classList.contains('done')) { clearInterval(timer); return; }
+        spans.forEach(function (t, k) { var d = Math.abs(k - pos); t.setAttribute('class', d === 0 ? 'hl2' : d < WIN / 2 ? 'hl' : ''); });
+        pos += dir; if (pos >= spans.length - 1 || pos <= 0) dir = -dir;
+      }, 70);
+    })();
+  </script>
+  <script>
+    // אם הטעינה נכשלת — מציגים את השגיאה על המסך (כדי שהמשתמש יוכל לדווח), במקום מסך תקוע
+    (function () {
+      function show(msg) {
+        var l = document.getElementById('loading'); if (!l) return;
+        l.classList.remove('done');
+        l.innerHTML = '<div style="max-width:80%;text-align:center;line-height:1.6">שגיאה בטעינת ההמחשות:<br><small style="direction:ltr;display:block;opacity:.8">' + String(msg).replace(/[<>&]/g, '') + '</small><br>אפשר לסגור ולפתוח שוב את הכרטיסייה, ולשלוח את נוסח השגיאה.</div>';
+      }
+      window.addEventListener('error', function (e) { if (!window.__k3d) show(e.message || e); });
+      window.addEventListener('unhandledrejection', function (e) { if (!window.__k3d) show((e.reason && e.reason.message) || e.reason); });
+    })();
+  </script>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

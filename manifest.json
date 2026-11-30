@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.yehudaplus.marot-torah",
+  "name": "מראות תורה",
+  "version": "0.1.2",
+  "description": "המחשות תלת-ממד ותרשימים למשנה ולגמרא, ומצב לימוד עם לשון המשנה, הגמרא ומפרשיהן. כלים, אהלות, מקואות, כלאים, יבמות, עירובין, סוכה, שבת ועוד.",
+  "author": "פשוט אני",
+  "entrypoint": "index.html",
+  "icon": "icon/icon.png",
+  "minAppVersion": "0.9.97",
+  "sdkVersion": "1.x",
+  "stability": "beta",
+  "permissions": [
+    "reader.open",
+    "library.books.read",
+    "library.links.read",
+    "library.content.read",
+    "ui.feedback",
+    "events.subscribe:reader.current_ref_changed",
+    "events.subscribe:reader.current_book_changed",
+    "network.access",
+    "app.info.read",
+    "plugin.storage.write",
+    "app.startup_contributions",
+    "app.run_on_startup",
+    "app.open_url"
+  ],
+  "network": {
+    "enabled": true,
+    "allowlist": [
+      "https://script.google.com/macros/s/AKfycbwx2wWr6B6lCxUVP1dz8xLmtZqn18BkN7nquov-huM4kivLMc_Eu9XUELNzIDpTGMbDpw/exec",
+      "https://script.googleusercontent.com/macros/echo"
+    ]
+  },
+  "contributes": {
+    "toolTab": {
+      "title": "מראות תורה",
+      "order": 300,
+      "defaultPinned": true,
+      "iconName": "fluent:cube_24_regular"
+    },
+    "background": {
+      "entrypoint": "background.html"
+    },
+    "startup": {
+      "activationEvents": [
+        {
+          "topic": "app.startup",
+          "when": {
+            "storage": {
+              "key": "netPending",
+              "equals": true
+            }
+          }
+        },
+        {
+          "topic": "reader.current_book_changed",
+          "when": {
+            "storage": {
+              "key": "netPending",
+              "equals": true
+            }
+          }
+        }
+      ]
+    }
+  }
+}
