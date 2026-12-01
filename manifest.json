@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.yehudaplus.marot-torah",
   "name": "מראות תורה",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "המחשות תלת-ממד ותרשימים למשנה ולגמרא, ומצב לימוד עם לשון המשנה, הגמרא ומפרשיהן. כלים, אהלות, מקואות, כלאים, יבמות, עירובין, סוכה, שבת ועוד.",
   "author": "פשוט אני",
   "entrypoint": "index.html",

@@ -57,7 +57,8 @@
   <!-- תרשים משפחה פשוט (יבמות) — מעל הבמה; המתג בין תרשים לתלת-ממד -->
   <div id="diagram" hidden><div class="dg-box"><div class="dg-title"></div><div class="dg-svg"></div>
     <div class="dg-legend"><span><i style="background:#c0504d"></i>אסורה</span><span><i style="background:#3f9a6c"></i>מותרת / מתייבמת</span><span><i style="background:#e0901a"></i>פטורה</span><span><i style="background:#8a5cc0"></i>חולצת</span><span><i class="dead"></i>מת</span><span><b class="dbl"></b>נישואין</span></div></div></div>
-  <div id="famtoggle" class="seg" hidden role="group" aria-label="סוג התרשים"><button data-v="2d">תרשים</button><button data-v="3d">תלת-ממד</button></div>
+  <div id="ov-tabs" hidden role="tablist" aria-label="מבט מלא על המשנה"><button type="button" role="tab" data-t="3d">המחשות</button><button type="button" role="tab" data-t="dg">תרשימים</button></div>
+  <div id="dg-grid" hidden><div class="dgg-box" role="list" aria-label="התרשימים שבמשנה"></div></div>
 
   <!-- שליטה במצלמה -->
   <div id="cam" title="המחשה אחת בתצוגה — רק הכלי זז: לחיצה וגרירה — סיבוב הכלי (ימינה/שמאלה) והטיה (למעלה/למטה, לראות מתחת) · צביטה או גלגלת — קירוב · שתי אצבעות למעלה/למטה, או Shift + גרירה — הזזה · מקלדת: A/D סיבוב, W/S הטיה, R חזרה · ↺ איפוס תצוגה — הכלי והמבט למצב ההתחלתי">
@@ -179,7 +180,7 @@
       var spans = chars.map(function (c) { var t = document.createElementNS(NS, 'tspan'); t.textContent = c; tp.appendChild(t); return t; });
       var pos = 0, dir = 1, WIN = 7, box = document.getElementById('loading');
       var timer = setInterval(function () {
-        if (!box || box.classList.contains('done')) { clearInterval(timer); return; }
+        if (!box || box.classList.contains('done') || !tp.isConnected) { clearInterval(timer); return; }   // נגמר, או שהוחלף בהודעת שגיאה
         spans.forEach(function (t, k) { var d = Math.abs(k - pos); t.setAttribute('class', d === 0 ? 'hl2' : d < WIN / 2 ? 'hl' : ''); });
         pos += dir; if (pos >= spans.length - 1 || pos <= 0) dir = -dir;
       }, 70);

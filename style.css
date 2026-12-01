@@ -567,12 +567,24 @@ svg.dg .dg-link { font-size: calc(14px * var(--u)); font-weight: 600; }
 #diagram .dg-legend i.ego { background: transparent; border: 3px solid var(--c-on-surface); box-sizing: border-box; }
 #diagram .dg-legend i.dead { background: var(--x-d9d6d0); border: 1px solid var(--x-8e8c86); }
 #diagram .dg-legend b.dbl { width: 18px; height: 5px; border-top: 2px solid var(--x-c9a640); border-bottom: 2px solid var(--x-c9a640); display: inline-block; }
-body.diagram #cam { display: none; }
-#famtoggle { position: absolute; top: 12px; transform: translateX(-50%); z-index: 34; display: flex; border: 1px solid var(--c-outline); border-radius: var(--radius); overflow: hidden; background: var(--c-card); box-shadow: var(--shadow); }
-#famtoggle[hidden] { display: none; }
-#famtoggle button { border:0; background:transparent; color: var(--c-on-surface); font-family: var(--font-ui); font-size: calc(13px * var(--u)); padding: 6px 14px; cursor: pointer; }
-#famtoggle button + button { border-inline-start: 1px solid var(--c-outline); }
-#famtoggle button.on { background: var(--sel); color: var(--sel-fg); font-weight: 600; }
+body.diagram #cam, body.dg-grid-on #cam { display: none; }   /* לחצני המצלמה — רק לתלת-ממד */
+/* מבט מלא על המשנה: כרטיסיות "המחשות | תרשימים" (במשנה שיש בה שני הסוגים), ותרשימים — ככרטיסים שטוחים, בלי מעמד (בעל התוסף, כ' כסלו) */
+#ov-tabs { position: absolute; top: 54px; transform: translateX(-50%); z-index: 33; display: flex; border: 1px solid var(--c-outline); border-radius: var(--radius); overflow: hidden; background: var(--c-card); box-shadow: var(--shadow); }
+#ov-tabs[hidden] { display: none; }
+#ov-tabs button { border: 0; background: transparent; color: var(--c-on-surface); font-family: var(--font-ui); font-size: calc(14px * var(--u)); padding: 6px 18px; cursor: pointer; }
+#ov-tabs button + button { border-inline-start: 1px solid var(--c-outline); }
+#ov-tabs button.on { background: var(--sel); color: var(--sel-fg); font-weight: 600; }
+#ov-tabs button small { color: inherit; opacity: .75; font-weight: 400; margin-inline-start: 4px; }
+#dg-grid { position: absolute; inset: 0; z-index: 29; background: var(--c-reader); }
+#dg-grid[hidden] { display: none; }
+#dg-grid .dgg-box { position: absolute; top: 56px; bottom: 16px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(240px * var(--u)), 1fr)); gap: 14px; align-content: start; padding: 4px 6px 12px; }
+body.ov-tabs-on #dg-grid .dgg-box { top: 98px; }
+#dg-grid .dgg-card { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid var(--c-outline); border-radius: var(--radius); background: var(--c-card); color: var(--c-on-surface); font-family: var(--font-ui); font-size: calc(14px * var(--u)); text-align: start; cursor: pointer; box-shadow: var(--shadow); }
+#dg-grid .dgg-card:hover, #dg-grid .dgg-card:focus-visible { border-color: var(--c-primary); background: color-mix(in srgb, var(--c-primary) 6%, var(--c-card)); }
+#dg-grid .dgg-pic { height: calc(170px * var(--u)); display: flex; pointer-events: none; }
+#dg-grid .dgg-pic svg.dg { width: 100%; height: 100%; }
+#dg-grid .dgg-name { display: flex; align-items: flex-start; gap: 7px; font-weight: 600; line-height: 1.35; }
+#dg-grid .dgg-name .dot { margin-top: .45em; }
 body.dark-mode { --dg-person: var(--c-highest); }
 
 /* מצב לימוד — מעבר בין פרקים */
@@ -941,6 +953,9 @@ header.topbar #nav .nav-ch { opacity: .8; }
 .ptab:hover { background: color-mix(in srgb, var(--c-on-surface) 7%, transparent); }
 .ptab.on { background: var(--sel); color: var(--sel-fg); font-weight: 600; }
 .ptabs #nav-pin { margin-inline-start: auto; display: inline-flex; }
+/* שורת הלשוניות נשארת למעלה בגלילה — בעיקר בחיפוש, שיש בו גלילה ארוכה (בעל התוסף, כ"א כסלו). מכסה גם את ריפוד החלונית, שהתוכן לא ייראה מעליה ומצדדיה */
+.ptabs { position: sticky; top: -10px; z-index: 5; margin: -10px -12px 10px; padding: 10px 12px 6px; background: var(--c-panel); }
+@media (min-width: 721px) { .ptabs { margin-inline: -14px; padding-inline: 14px; } }
 .ptab-body[hidden] { display: none; }
 /* הצמדה — עמודה אמיתית, גם במצב ההמחשות: הבמה מתקצרת ולא מוסתרת מתחת לחלונית */
 @media (min-width: 721px) { body.nav-pinned:not(.reading):has(#panel.open) #stage { right: 300px; } }
@@ -1253,6 +1268,7 @@ main > #card { padding-top: 22px; }   /* מקום לידית ההגדלה שבפ
 #wn-dlg h4 { font-size: calc(15px * var(--u)); margin: 12px 0 4px; color: var(--c-primary); }
 #wn-dlg h4 small { font-weight: normal; color: var(--c-muted, inherit); opacity: .75; }
 #wn-dlg .wn-gen { margin: 0; padding-inline-start: 20px; line-height: 1.55; }
+#wn-dlg .wn-vh { margin: 18px 0 2px; padding-top: 12px; border-top: 1px solid var(--c-outline-var); font-size: calc(16px * var(--u)); color: var(--c-primary); }   /* מה היה חדש בגרסה הקודמת */
 #wn-dlg .wn-list details { border: 1px solid var(--c-border, color-mix(in srgb, currentColor 18%, transparent)); border-radius: var(--radius); margin: 4px 0; padding: 2px 8px; }
 #wn-dlg .wn-list summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 #wn-dlg .wn-it { display: block; width: 100%; text-align: start; background: transparent; border: 0; border-top: 1px dashed color-mix(in srgb, currentColor 15%, transparent); padding: 5px 2px; font-family: var(--font); font-size: calc(13.5px * var(--u)); color: inherit; cursor: pointer; }
